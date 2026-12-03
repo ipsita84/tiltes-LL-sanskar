@@ -1,19 +1,23 @@
 # -*- coding: utf-8 -*-
 """
-Codes_new.py -- all numerical figures of the manuscript (valley xi=+), corrected formulas.
+Codes.py -- all numerical figures of the manuscript (valley xi=+), corrected formulas.
 
-Formulas (identical to Code-corrected.py, FULL_ENERGY=True, i.e. Eq. (12) of the manuscript):
+Formulas (FULL_ENERGY=True, i.e. Eq. (12) of the manuscript):
     zeta = e B v_y/v_x ,  Lambda_n = 2|zeta|(n+1) ,  w = 1 + 3 a0 kx/2 ,  rt = a0(3/2 + a0 kx/4)
     E_n^si/v_x = eta kx + si sqrt(w Lambda_n - rt^2 Lambda_n^2/4) ,   n = 0, 1, 2, ...
     level n exists only if rt^2 |zeta| (n+1) <= w
-    v = exact d/dkx of E.   sigma, alpha, ell = integrals of Eq. (alphaell), tau-normalised.
+    plus the zero-energy level of the untilted system, E/v_x = eta kx (phi_B = 0, see the Appendix),
+    which carries the group velocity v = v_x eta and is included in all transport integrals.
+    v = exact d/dkx of E.   sigma, alpha, ell = integrals of Eq. (alphaell), normalised by e^2 tau, e tau, tau respectively.
 The kx integrals are evaluated with a fast histogram + Fermi-kernel convolution (checked against
 scipy.quad of Code-corrected.py to ~1e-4).  The spectrum depends on B only through |zeta|,
 so all coefficients are even in B and only B~>0 is plotted.
 
 UNITS.  Natural units hbar = k_B = 1.  Dimensionless quantities
     mu~ = a0 mu/v_x ,  beta~ = v_x/(a0 T) ,  B~ = a0^2 e B/hbar ,  k~ = a0 kx
-    sigma~ = L_y sigma/(tau v_x) ,  alpha~ = L_y alpha/(tau v_x) ,  ell~ = a0 L_y ell/(tau v_x^2)
+    sigma~ = L_y sigma/(e^2 tau v_x) ,  alpha~ = L_y alpha/(e tau v_x) ,  ell~ = a0 L_y ell/(tau v_x^2)
+    (the charge factors e^2 and e are divided out, so the integrals below contain no e; the Mott and WF relations
+     then read alpha~ = -(pi^2/(3 beta~)) d sigma~/d mu~ and ell~ = (pi^2/(3 beta~)) sigma~, which are used in fig_mott)
 Conversion to SI (v = v_x/c is the dimensionless velocity, a0 = 0.142 nm):
     eps0 = hbar v_x/a0 = v * 197.327 eV nm / 0.142 nm = v * 1389.6 eV     (energy unit)
     mu = mu~ eps0 ,   T = eps0/(beta~ k_B) ,   B = B~ * hbar/(e a0^2) = B~ * 3.264e4 T
@@ -25,8 +29,9 @@ REALISTIC PARAMETERS USED (v = 0.0015 -> v_x = 4.5e5 m/s, eps0 = 2.08 eV):
     level spacing at kx=0 between n=0..6 and n+1: 15 -> 6.8 meV  (> hbar/tau = 6.6 meV)
 KX WINDOWS (modelling choice, stated in the captions):
     [0, 1e-3]        for sigma/alpha/ell vs mu, sigma vs B, Mott/WF
+B~ RANGE for sigma vs B: 2e-4 <= B~ <= 4e-4 (cyclotron diameter at mu~ = 0.05 fits into W = 100 nm, and B~ << a0/(2W) = 7e-4)
     [-0.023, 0.023]  for sigma vs eta_x and delta sigma vs eta_x (sigma(eta_x=0) vanishes in the narrow window)
-Usage:  python Codes_new.py [outdir] [fig1 fig2 fig3 ...]     (default: all, outdir = ./figs)
+Usage:  python Codes.py [outdir] [fig1 fig2 fig3 ...]     (default: all, outdir = ./figs)
 """
 import os, sys
 import numpy as np
@@ -50,7 +55,11 @@ BETAS  = (1000, 5000, 10000)
 MU_MAX = 0.048
 WIN_A  = (0.0, 1e-3)
 WIN_B  = (-0.023, 0.023)
+# range of B~ for sigma vs B: the cyclotron diameter 2 mu~/(RATIO B~) (units of a0) at the largest mu~ (0.05) must fit into W = 100 nm
+# (704 a0), i.e. B~ >~ 2*0.05/(0.8*704) = 1.8e-4, and 2 B~ W/a0 must stay below unity (B~ << 7e-4), here B~ <= 4e-4
+B_MIN, B_MAX = 2e-4, 4e-4
 COLS   = ['#1f77b4', '#E66100', '#74C476', '#9467bd']
+ZERO_MODE = True         # include the zero-energy level E = eta k in the transport integrals
 
 # ------------------------------------------------------------------ PLL model (xi = +, a0 = 1)
 def rt(k):   return 1.5 + k/4.0
@@ -88,6 +97,10 @@ def spectral_weight(eta, Bt, kwin, Emax, dE, ratio=RATIO, nmax=None, full=True):
             idx = np.floor((E[m] + Emax)/dE).astype(np.int64)
             g = (idx >= 0) & (idx < nb)
             W += np.bincount(idx[g], weights=(v[m]**2*dk/(2*np.pi))[g], minlength=nb)
+    if ZERO_MODE and eta != 0:                                  # zero-energy level E = eta k, v = eta
+        idx = np.floor((eta*k + Emax)/dE).astype(np.int64)
+        g = (idx >= 0) & (idx < nb)
+        W += np.bincount(idx[g], weights=np.full(g.sum(), eta**2*dk/(2*np.pi)), minlength=nb)
     Eg = -Emax + (np.arange(nb) + 0.5)*dE
     return Eg, W/dE, nmax
 
@@ -146,12 +159,12 @@ def fig_transport(out):
 
 # ------------------------------------------------------------------ sigma vs B
 def fig_sigma_B(out):
-    mus4 = [0.02, 0.03, 0.04, 0.05]; Bs = np.linspace(2e-5, 1e-3, 700)
+    mus4 = [0.02, 0.03, 0.04, 0.05]; Bs = np.linspace(B_MIN, B_MAX, 500)
     fig, axs = plt.subplots(1, 2, figsize=(14, 6), facecolor='white')
     for ax, beta in zip(axs, (200, 1000)):
         S = np.array([curves(ETA, B, WIN_A, beta, mus4, 0.07)[0][0] for B in Bs])
         for m in range(4): ax.plot(Bs, S[:, m], color=COLS[m], linewidth=2, label=r'$\tilde{\mu}=%g$' % mus4[m])
-        style(ax, r'$\tilde{\mathcal{B}}$', r'$\tilde{\sigma}_{xx}$'); ax.set_xlim(0, 1e-3)
+        style(ax, r'$\tilde{\mathcal{B}}$', r'$\tilde{\sigma}_{xx}$'); ax.set_xlim(B_MIN, B_MAX)
         ax.set_title(r'$\tilde{\beta}=%s,\ \eta_x=%g$' % (sci(beta), ETA), fontsize=25)
         ax.ticklabel_format(axis='x', style='sci', scilimits=(0, 0)); ax.set_ylim(-0.02*S.max(), 1.04*S.max())
     plt.tight_layout(); plt.subplots_adjust(bottom=0.24); legend_below_fig(fig, axs[0], 4)

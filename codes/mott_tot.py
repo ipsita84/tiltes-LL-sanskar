@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""mott_side.py -- Mott relation (left) and Wiedemann-Franz law (right) side by side in one figure.
-Uses Codes.py (same folder).  Usage: python mott_side.py [outdir]"""
+"""mott_tot.py -- Mott relation (left) and Wiedemann-Franz law (right) side by side in one figure.
+Uses Codes.py (same folder).  Usage: python mott_tot.py [outdir]"""
 import os, sys
 import numpy as np
 import matplotlib

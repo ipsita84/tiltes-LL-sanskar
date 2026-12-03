@@ -2,7 +2,7 @@
 
 Self-contained (needs only numpy).  Valley xi=+, natural units, energies in units of v_x/a0, a0 = 0.142 nm.
 PLL spectrum:  E/v_x = eta k + si sqrt(w L - rt^2 L^2/4),  L = 2|zeta|(n+1),  w = 1 + 3k/2,  rt = 3/2 + k/4,
-zeta = (v_y/v_x) B~.  Bands are monotonic in |k| <= K, so sigma, alpha, ell are summed band by band:
+zeta = (v_y/v_x) B~, together with the zero-energy level E/v_x = eta k of the untilted system.  Bands are monotonic in |k| <= K, so sigma, alpha, ell are summed band by band:
     sigma = sum |v(kF)|/(2 pi) [C0(tb)-C0(ta)],  alpha = -sum g C1,  ell = sum g C2 / beta,   t = beta (E - mu),
 where ta, tb are beta (E - mu) at the two ends of the window and C0, C1, C2 are cumulative integrals of
 (-df/dE), (-df/dE) t, (-df/dE) t^2.
@@ -21,9 +21,10 @@ from multiprocessing import Pool
 HBAR_C, A0_NM, KB_EV = 197.3269804, 0.142, 8.617333262e-5          # eV nm, nm, eV/K
 B_UNIT_T = 1.054571817e-34/(1.602176634e-19*(A0_NM*1e-9)**2)      # hbar/(e a0^2) in tesla
 V_GRAPHENE = 1e6/2.99792458e8                                      # v_x/c for v_x = 1e6 m/s
-EPS0_EV = V_GRAPHENE*HBAR_C/A0_NM                                  # hbar v_x/a0 = 4.63 eV
+EPS0_EV = V_GRAPHENE*HBAR_C/A0_NM                                  # hbar v_x/a0 = 4.64 eV
 
 MU_LO, MU_HI, RATIO, FH = 1e-3, 3e-3, 0.8, 0.1
+ZERO_MODE = True     # include the zero-energy level E = eta k (phi_B = 0) in the sums
 
 # ---- Fermi-function cumulants -------------------------------------------------------------------------
 _tg = np.linspace(-80, 80, 320001)
@@ -65,6 +66,12 @@ def compute(eta, Bt, K, beta, mus):
             A[sl] += -np.sum(np.where(a, g*c1, 0), 0)
             L[sl] += np.sum(np.where(a, g*c2, 0), 0)/beta
             nfp[sl] += np.sum(a & (ta_ < 0) & (tb_ > 0), 0)
+    if ZERO_MODE and eta != 0:                     # zero-energy level E = eta k, constant velocity eta
+        g0 = abs(eta)/(2*np.pi)
+        ta = beta*(-abs(eta)*K - mus); tb = beta*(abs(eta)*K - mus)
+        c0, c1, c2 = (_tab(C, tb) - _tab(C, ta) for C in (_C0, _C1, _C2))
+        S += g0*c0; A += -g0*c1; L += g0*c2/beta
+        nfp += ((ta < 0) & (tb > 0)).astype(int)
     return S, A, L, nfp
 
 def deviations(eta, Bt, K, T_mK, N):

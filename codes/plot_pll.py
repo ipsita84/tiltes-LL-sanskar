@@ -81,7 +81,7 @@ def panel(ax, xi, eta, rat, ratlab, zero):
     if TITLES:
         sg = "+" if xi > 0 else "\u2212"
         e = f"{eta:g}".replace("-", "\u2212")
-        ax.set_title(r"{$\xi$, $\eta_x$, $v_y/v_x$, $a_0^2\,$$\mathscr{B}$} = {%s, %s, %s, $%s$}" % (sg, e, ratlab, blabel(B)),
+        ax.set_title(r"{$\xi$, $\eta_x$, $v_y/v_x$, $a_0^2\,e\,\mathscr{B}$} = {%s, %s, %s, $%s$}" % (sg, e, ratlab, blabel(B)),
                      fontsize=10, color=BROWN_DARK, fontweight="bold")
 
 def make(name, rat, ratlab, zero):
