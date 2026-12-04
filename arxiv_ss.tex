@@ -612,7 +612,7 @@ The above equation is in the form of a Sturm-Liouville (SL) problem, viz. $\part
 \begin{itemize}
 \item For $y\rightarrow0$, the leading-order terms reduce to
 \begin{align}
-\left[\frac{\Delta}{\tilde{r}^2}-\frac{\zeta^2\,\tilde{r}^2}{4} \right] \, \phi_B 
+\left (\frac{\Delta}{\tilde{r}^2}-\frac{\zeta^2\,\tilde{r}^2}{4} \right)  \phi_B 
 -2 \,y \, \zeta^2 \, \tilde{r}^2  \, \partial_y \phi_B- \zeta^2 \, \tilde{r}^2 \,y^2 \, \partial^2_y \phi_B=0 \,,
 \end{align}
 which has solutions going as $\phi_B \sim y^{-\frac{1}{2}\pm{\frac{\sqrt{\Delta}}{\tilde{r}^2 \, |\zeta|}}} $. The $y=0$ regime represents one with regular singularity. The only physically-admissible solution is  $ \phi_B \sim y^{-\frac{1}{2}+{\frac{\sqrt{\Delta}}{\tilde{r}^2 \, |\zeta|}}} $, since the other one diverges. Physically, this selects the wave function that vanishes at $y=0$, which is the point where the coefficient of $k_y$ in $d^\xi_y$, that is the strain-reduced velocity along $y$, vanishes after the shift of the coordinate. 
@@ -665,7 +665,7 @@ where $(\Gamma)_n = \Gamma\,(\Gamma+1)\cdots(\Gamma+n-1)$ is the Pochhammer symb
 \left\lfloor\frac{8 \,(2  + 3 \, \xi \,a_0\, k_x)}   { a_0^2\,|\zeta| \,(6 +\xi \,a_0\,  k_x)^2} \right\rfloor - 1 $. The symbol $\left \lfloor  \Upsilon \right \rfloor$ denotes the greatest integer less than or equal to $\Upsilon$. The final solution is obtained as in Ref.~\cite{strained-dirac-franz}:
 %%%%%%%%%%%%%%%%%%%
 \begin{align}
-& \phi_B (k_x, y - y^+_{\rm sg}) \, \Theta \left[ \text{sgn}(\mathcal B ) \left( y^+_{\rm sg} - y\right)  \right],\,
+& \phi_B (k_x, y - y^+_{\rm sg}) \, \Theta \!\left[ \text{sgn}(\mathcal B ) \left( y^+_{\rm sg} - y\right)  \right],\,
 \text{ where }\nn
 %%%%%%%%%%%%%%%%%%%%
  &\phi_B (k_x, y) = e^{\frac{  v_x \, \text{sgn} (\mathcal B) \,s_{-}\, y} { v_y \, r_+\, a_0 }} \, 
@@ -691,8 +691,8 @@ The same process can be repeated for the valley with $\xi =- $. Using $E= v_x \l
 %%%%%%%%%%%%%%%%%%%%%%%%
 We have labelled them by the integer-index $n$, momentum $k_x$, and band-index $\pm$ at the valley $\xi$. The valley-dependent wavefunction, for the $n^{\rm th}$ PLL, is captured by
 \begin{align}
-& \phi_B^{\xi,n, \text{si}} (k_x, y - y^\xi_{\rm sg}) \, \Theta \left[ \text{sgn}(\mathcal B ) \left( y^\xi_{\rm sg} - y\right)  \right],\,
-\quad
+& \phi_B^{\xi,n, \text{si}} (k_x, y - y^\xi_{\rm sg}) \, \Theta \!\left[ \text{sgn}(\mathcal B ) 
+\left( y^\xi_{\rm sg} - y\right)  \right], \quad
 %%%%%%%%%%%%%%%%%%%%
  \phi_B^{\xi, n, \text{si}} (k_x, y) = e^{\frac{ v_x \, \text{sgn} (\mathcal B) \,s_{- \xi}\, y} { v_y \, r_\xi\, a_0 }} \, 
 |y|^{-\frac{1}{2}+{\frac{ v_x \,\sqrt{\Delta}}{ r_\xi^2\, a_0^2\, e  \, v_y  \left |{\mathcal B}  \right |}}} \, 
@@ -716,7 +716,11 @@ We also show below the explicit expression for the upper component of the $n^{\r
 \Big[ \left( 2\,w_\xi - \tilde r_\xi^2\,\zeta - \tilde r_\xi^2\,\zeta\,\tilde y \right) \mathcal L^{\Gamma-1}_n(\tilde y)
 - \left( 2\,w_\xi - \tilde r_\xi^2\,\zeta\,(n+2) \right) \mathcal L^{\Gamma-1}_{n-1}(\tilde y) \Big] ,
 \end{align}
-where $w_\xi = \xi\,k_x\,\tilde r_\xi + s_{-\xi}\,s_\xi$ and $\mathcal L^{\Gamma-1}_{-1} \equiv 0$. The component $\phi_A$ is multiplied by the same Heaviside-theta function as $\phi_B$.
+where $w_\xi = \xi\,k_x\,\tilde r_\xi + s_{-\xi}\,s_\xi$ and $\mathcal L^{\Gamma-1}_{-1} \equiv 0$. The full eigenstate, which includes the plane-wave factor arising from the translation symmetry along the $x$-direction, is given by
+\begin{align}
+\Psi^{\xi, n, \text{si}} (x, y) = e^{i\,k_x\,x}\, \Phi^{\xi, n, \text{si}} \!\left(k_x, y - y^\xi_{\rm sg}\right) \Theta \!\left[ \text{sgn}(\mathcal B ) \left( y^\xi_{\rm sg} - y\right) \right] ,
+\end{align}
+so that $\phi_A$ is multiplied by the same Heaviside-theta function as $\phi_B$, and both components are evaluated at the shifted coordinate $y - y^\xi_{\rm sg}$.
 
 
 \end{widetext}
