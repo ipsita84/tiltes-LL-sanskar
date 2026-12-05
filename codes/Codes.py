@@ -29,7 +29,7 @@ REALISTIC PARAMETERS USED (v = 0.0015 -> v_x = 4.5e5 m/s, eps0 = 2.08 eV):
     level spacing at kx=0 between n=0..6 and n+1: 15 -> 6.8 meV  (> hbar/tau = 6.6 meV)
 KX WINDOWS (modelling choice, stated in the captions):
     [0, 1e-3]        for sigma/alpha/ell vs mu, sigma vs B, Mott/WF
-B~ RANGE for sigma vs B: 2e-4 <= B~ <= 4e-4 (cyclotron diameter at mu~ = 0.05 fits into W = 100 nm, and B~ << a0/(2W) = 7e-4)
+B~ RANGE for sigma vs B: 2e-4 <= B~ <= 4e-4 (cyclotron diameter at mu~ = 0.05 fits into W = 100 nm, and B~ < a0/(2W) = 7e-4)
     [-0.023, 0.023]  for sigma vs eta_x and delta sigma vs eta_x (sigma(eta_x=0) vanishes in the narrow window)
 Usage:  python Codes.py [outdir] [fig1 fig2 fig3 ...]     (default: all, outdir = ./figs)
 """
@@ -55,8 +55,9 @@ BETAS  = (1000, 5000, 10000)
 MU_MAX = 0.048
 WIN_A  = (0.0, 1e-3)
 WIN_B  = (-0.023, 0.023)
-# range of B~ for sigma vs B: the cyclotron diameter 2 mu~/(RATIO B~) (units of a0) at the largest mu~ (0.05) must fit into W = 100 nm
-# (704 a0), i.e. B~ >~ 2*0.05/(0.8*704) = 1.8e-4, and 2 B~ W/a0 must stay below unity (B~ << 7e-4), here B~ <= 4e-4
+# range of B~ for sigma vs B: the extent of the cyclotron orbit along y, 2 mu~/B~ (units of a0), at the largest mu~ (0.05)
+# must fit into W = 100 nm (704 a0), i.e. B~ >~ 2*0.05/704 = 1.4e-4, and B~ must stay below a0/(2W) = 7e-4, here B~ <= 4e-4.
+# The PLL states in the plotted range of mu~ are centred close to y = 0 and reach a few hundred a0, where |gamma~| < 0.15.
 B_MIN, B_MAX = 2e-4, 4e-4
 COLS   = ['#1f77b4', '#E66100', '#74C476', '#9467bd']
 ZERO_MODE = True         # include the zero-energy level E = eta k in the transport integrals

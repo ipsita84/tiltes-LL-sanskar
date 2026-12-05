@@ -4,7 +4,7 @@ sigma_B_inset.py -- sigma_xx vs B for both signs of B, in the restricted range B
 with an inset that magnifies the inner edge of the range, B_MIN <= B~ <= INS_MAX (placed in the empty region |B~| < B_MIN).
 Uses the model and plotting helpers of Codes.py (keep both files in the same folder).
 The range is restricted to the regime in which the cyclotron diameter at the largest mu~ fits into W = 100 nm and
-B~ << a0/(2W) (see Codes.py).  Below B_MIN, sigma_xx grows as 1/|B~| because the number of levels is not limited by W.
+B~ < a0/(2W) (see Codes.py).  Below B_MIN, sigma_xx grows as 1/|B~| because the number of levels is not limited by W.
 Usage:  python sigma_B_inset.py [outdir]      (writes sigma_B_with_inset.png, or sigma_B_both_signs.png if SHOW_INSET = False)
 """
 import os, sys
