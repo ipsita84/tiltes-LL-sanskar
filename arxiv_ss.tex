@@ -280,7 +280,7 @@ we generate $ \bs{\mathcal B} = -\,{\mathcal B} \, \bs{\hat z}$, which acts on t
 
 
 
-To find the solution for the PLLs of the full Hamiltonian in Eq.~\eqref{eqhtot}, we need to solve for the eigenvalue equation,
+To find the solution for the PLLs of the full Hamiltonian in Eq.~\eqref{eqhtot}, we need to solve the eigenvalue equation, with the products of $y$ and $k_y$ in $\mathcal H_\xi$ understood in their symmetrised forms (cf. Appendix),
 \begin{align}
 \mathcal{H}_{\xi} \,\Phi (k_x, y) = E \,\Phi (k_x, y)\,,\quad
 \Phi^T (k_x, y) = \begin{bmatrix}
@@ -288,7 +288,12 @@ To find the solution for the PLLs of the full Hamiltonian in Eq.~\eqref{eqhtot},
 \end{bmatrix} .
 \end{align}
 %%%%%%%%%%%%%
-Since $k_x$ remains a good quantum number (because of unbroken translation symmetry along the $x$-direction), we work with the momentum-variable for the $x$-direction. The steps for solving the coupled differential equations involving the unknowns, $\phi_A$ and $\phi_B$, are detailed in the Appendix. Following those intermediate steps, we get the PLLs as
+Since $k_x$ remains a good quantum number (because of unbroken translation symmetry along the $x$-direction), the full eigenfunction in real space takes the form
+\begin{align}
+\label{eqpsifull}
+\Psi (x, y) = \frac{e^{i\,k_x\,x}}{\sqrt{L_x}}\,\Phi (k_x, y)\,,
+\end{align}
+where $L_x$ is the length of the system along the $x$-direction, and it suffices to solve for $\Phi (k_x, y)$. The steps for solving the coupled differential equations involving the unknowns, $\phi_A$ and $\phi_B$, are detailed in the Appendix. Following those intermediate steps, we get the PLLs as
 %%%%%%%%%%%%%%%%%%%
 \begin{align}
 & \frac{  E^{\xi}_{n, \rm{si}} (k_x, \mathcal B) } {v_x} =  
@@ -558,18 +563,18 @@ Starting with the Hamiltonian,
  v_x \, \eta_x \, k_x \,  {\mathbb I}_{2\times 2}
  + \mathcal{H}_s(y; k_x, k_y) \right ]\big \vert_{k_y \rightarrow -i\, \partial_y}
 \,, \quad 
-\mathcal{H}_s  =   d^\xi_x (\bs k)\,\sigma_x +  d^\xi_y (\bs k)\,\sigma_y  \,, \nn &
+\mathcal{H}_s  = v_x \, d^\xi_x (\bs k)\,\sigma_x + v_y\,d^\xi_y (\bs k)\,\sigma_y  \,, \nn &
 %%%%%%%%%%%
-\frac{ d^\xi_x(\boldsymbol{k}) } {v_x} = \xi \, k_x + s_{-\xi} \, e \, {\mathcal B} \, y\,,
+d^\xi_x(\boldsymbol{k}) = \xi \, k_x + s_{-\xi} \, e \, {\mathcal B} \, y\,,
 \quad
-\frac {d^\xi_y(\boldsymbol{k})} {v_y} =  k_y  \left(s_\xi - r_\xi \, e \, {\mathcal B} \, y\, a_0
+d^\xi_y(\boldsymbol{k}) =  k_y  \left(s_\xi - r_\xi \, e \, {\mathcal B} \, y\, a_0
 \right )  ,
 %%%%%%%%%%%%%%
 \quad s_\xi = 1 + \frac{\xi \, k_x\, a_0 } {2}\,, \quad
 r_\xi = \frac{3}{2} + \frac{\xi \, k_x\, a_0 } {4} \,,
 \end{align}
 %%%%%%%%%%%%%%%%%%%
-we follow the procedure detailed in Refs.~\cite{strained-dirac-franz, complex-LL-strained-graphene}. We solve the eigenvalue equation, $\mathcal H_{\xi=1} (k_x, y)\,\Phi (y; k_x) = E\, \Phi (y; k_x)$, by choosing the Dirac-point $D$. 
+we follow the procedure detailed in Refs.~\cite{strained-dirac-franz, complex-LL-strained-graphene}. We solve the eigenvalue equation, $\mathcal H_{\xi=1} (k_x, y)\,\Phi (k_x, y) = E\, \Phi (k_x, y)$, by choosing the Dirac-point $D$. 
 
 
 While dealing with the operators written in the $y$-space, we encounter terms of the form $i\, y\, \partial_y $, which are clearly not Hermiticised. One of the recipes of going from a classical operator (here, $ -i\, y\, \partial_y$) to its quantum version is symmetrisation, which we apply here (following Ref.~\cite{strained-dirac-franz}). Let us denote $y$ by $\check y$ and $-i\, \partial_y$ by $\check k_y$ to explicitly indicate that these are the position and momentum operators along the $y$-direction, projected into the position-space representation. Then we must replace any occurrence of $ -i\, y \,\partial_y $ by
@@ -709,7 +714,7 @@ We have labelled them by the integer-index $n$, momentum $k_x$, and band-index $
 \end{align}
 %%%%%%%%%%%%%%%%%%%%%%%%%
 We also show below the explicit expression for the upper component of the $n^{\rm th}$-PLL's eigenspinor, $ \Phi^{\xi, n, \text{si}} (k_x, y) = \begin{bmatrix}
-\phi_A^{\xi, n, \text{si}}  (k_x, y) && \phi_B^{\xi, n, \text{si}}  (k_x, y)  \end{bmatrix}^T $, for $\mathcal B>0$. It follows from $\phi_A = \left(d^\xi_x - i\,d^\xi_y\right)\phi_B/\left(E - v_x\,\eta_x\,k_x\right)$, with the symmetrised form of $d^\xi_y$, and from the relation $\tilde y\,\partial_{\tilde y}\mathcal L^{a}_n(\tilde y) = n\,\mathcal L^{a}_n(\tilde y) - (n+a)\,\mathcal L^{a}_{n-1}(\tilde y)$. In the shifted coordinate, it reads
+\phi_A^{\xi, n, \text{si}}  (k_x, y) && \phi_B^{\xi, n, \text{si}}  (k_x, y)  \end{bmatrix}^T $, for $\mathcal B>0$. It follows from $\phi_A = \left(v_x\,d^\xi_x - i\,v_y\,d^\xi_y\right)\phi_B/\left(E - v_x\,\eta_x\,k_x\right)$, with the symmetrised form of $d^\xi_y$, and from the relation $\tilde y\,\partial_{\tilde y}\mathcal L^{a}_n(\tilde y) = n\,\mathcal L^{a}_n(\tilde y) - (n+a)\,\mathcal L^{a}_{n-1}(\tilde y)$. In the shifted coordinate, it reads
 \begin{align}
 \label{eqphia}
 \phi_A^{\xi, n, \text{si}} (k_x, y) = 
@@ -718,7 +723,7 @@ We also show below the explicit expression for the upper component of the $n^{\r
 \Big[ \left( 2\,w_\xi - \tilde r_\xi^2\,\zeta - \tilde r_\xi^2\,\zeta\,\tilde y \right) \mathcal L^{\Gamma-1}_n(\tilde y)
 - \left( 2\,w_\xi - \tilde r_\xi^2\,\zeta\,(n+2) \right) \mathcal L^{\Gamma-1}_{n-1}(\tilde y) \Big] ,
 \end{align}
-where $w_\xi = \xi\,k_x\,\tilde r_\xi + s_{-\xi}\,s_\xi$ and $\mathcal L^{\Gamma-1}_{-1} \equiv 0$. The component $\phi_A$ is multiplied by the same Heaviside-theta function as $\phi_B$.
+where $w_\xi = \xi\,k_x\,\tilde r_\xi + s_{-\xi}\,s_\xi$ and $\mathcal L^{\Gamma-1}_{-1} \equiv 0$. The component $\phi_A$ is multiplied by the same Heaviside-theta function as $\phi_B$. The full eigenspinor in real space follows on multiplying $\Phi^{\xi, n, \text{si}} (k_x, y)$ by the plane-wave factor $e^{i\,k_x\,x}/\sqrt{L_x}$, as in Eq.~\eqref{eqpsifull}.
 
 
 \end{widetext}
